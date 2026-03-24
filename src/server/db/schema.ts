@@ -1,7 +1,7 @@
 // Example model schema from the Drizzle docs
 // https://orm.drizzle.team/docs/sql-schema-declaration
 
-import { index, pgTableCreator } from "drizzle-orm/pg-core";
+import { index, pgTableCreator, varchar, integer, timestamp, text } from "drizzle-orm/pg-core";
 
 /**
  * This is an example of how to use the multi-project schema feature of Drizzle ORM. Use the same
@@ -10,6 +10,28 @@ import { index, pgTableCreator } from "drizzle-orm/pg-core";
  * @see https://orm.drizzle.team/docs/goodies#multi-project-schema
  */
 export const createTable = pgTableCreator((name) => `jeff-starter_${name}`);
+
+export const leads = createTable(
+  "lead",
+  (d) => ({
+    id: d.integer().primaryKey().generatedByDefaultAsIdentity(),
+    firstName: d.varchar({ length: 256 }).notNull(),
+    lastName: d.varchar({ length: 256 }).notNull(),
+    email: d.varchar({ length: 256 }).notNull(),
+    phone: d.varchar({ length: 50 }).notNull(),
+    currentAddress: d.text(),
+    bedsMin: d.integer().notNull(),
+    bedsMax: d.integer().notNull(),
+    bathsMin: d.integer().notNull(),
+    bathsMax: d.integer().notNull(),
+    desiredLocation: d.text().notNull(),
+    createdAt: d
+      .timestamp({ withTimezone: true })
+      .$defaultFn(() => new Date())
+      .notNull(),
+  }),
+  (t) => [index("lead_email_idx").on(t.email)]
+);
 
 export const posts = createTable(
   "post",

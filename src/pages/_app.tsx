@@ -1,17 +1,24 @@
 import { type AppType } from "next/app";
-import { Geist } from "next/font/google";
+import { Marcellus, Manrope } from "next/font/google";
 
 import { api } from "~/utils/api";
 
 import "~/styles/globals.css";
 
-const geist = Geist({
+const marcellus = Marcellus({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-marcellus",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
 });
 
 const MyApp: AppType = ({ Component, pageProps }) => {
   return (
-    <div className={geist.className}>
+    <div className={`${manrope.variable} ${marcellus.variable} ${manrope.className}`}>
       <Component {...pageProps} />
     </div>
   );
